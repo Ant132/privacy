@@ -1,26 +1,196 @@
+/*
+ * 2048 Cubed — policy and support pages.
+ * The game's own Timber palette, its Inter type and its title lockup, so a player who
+ * taps "Privacy policy" in Settings lands somewhere that is visibly the same product.
+ */
+@font-face {
+  font-family: 'Inter Variable';
+  src: url('./fonts/inter-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 :root {
-  --bg: #f7f3ee; --panel: #efe7db; --ink: #2f2f2f; --ink-dim: #6f6255; --accent: #8a5a44; --line: #e2d7c8;
-  color-scheme: light dark;
+  --bg: #f7f3ee;
+  --panel: #efe7db;
+  --ink: #2f2f2f;
+  --ink-dim: #6e6152;
+  --accent: #8a5a44;
+  --hairline: rgba(47, 47, 47, 0.16);
+  --font: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;
+  color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root { --bg: #1c1916; --panel: #26221e; --ink: #ece5dc; --ink-dim: #a99c8e; --accent: #d39a7c; --line: #3a332c; }
-}
+
 * { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
 body {
-  margin: 0; padding: 32px 16px 64px; background: var(--bg); color: var(--ink);
-  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, system-ui, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  padding: max(28px, env(safe-area-inset-top)) 16px 56px;
+  font: 16px/1.6 var(--font);
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse 90% 340px at 50% 0%, rgba(138, 90, 68, 0.10), transparent 70%),
+    var(--bg);
 }
-main { max-width: 680px; margin: 0 auto; }
-nav { display: flex; flex-wrap: wrap; gap: 4px 18px; padding-bottom: 14px; margin-bottom: 28px; border-bottom: 1px solid var(--line); }
-nav a { color: var(--ink-dim); text-decoration: none; font-size: 15px; }
-nav a:hover, nav a[aria-current] { color: var(--accent); }
-h1 { font-size: 30px; line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 6px; }
-h2 { font-size: 19px; margin: 32px 0 8px; }
-p, li { color: var(--ink); }
-ul { padding-left: 22px; }
-a { color: var(--accent); }
-.small { color: var(--ink-dim); font-size: 14px; margin-top: 0; }
-.card { background: var(--panel); border-radius: 14px; padding: 18px 20px; margin: 20px 0; }
-.brand { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
-.brand img { width: 64px; height: 64px; border-radius: 14px; }
-footer { margin-top: 48px; color: var(--ink-dim); font-size: 14px; }
+
+.page { max-width: 680px; margin: 0 auto; }
+
+/* ---------------------------------------------------------------- header */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand img {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  box-shadow: 0 1px 0 var(--hairline), 0 6px 18px rgba(80, 50, 30, 0.14);
+}
+
+/* The title screen's lockup: the numeral carries the weight, the word the tracking. */
+.wordmark { display: flex; flex-direction: column; line-height: 1; }
+.wordmark__num { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; }
+.wordmark__word {
+  margin-top: 3px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  color: var(--accent);
+}
+
+/* ------------------------------------------------------------------- nav */
+
+/* Dressed as the game's dock buttons: small, uppercase, tracked, hairline-bordered. */
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+nav a {
+  padding: 9px 14px;
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  background: rgba(247, 243, 238, 0.7);
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: border-color 120ms ease, color 120ms ease;
+}
+
+nav a:hover { border-color: var(--accent); }
+
+nav a[aria-current='page'] {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* ------------------------------------------------------------------ card */
+
+main {
+  padding: 30px 28px 26px;
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  background: var(--panel);
+}
+
+h1 {
+  margin: 0 0 4px;
+  font-size: 30px;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* Section titles read like the HUD's labels (SCORE, BEST, MOVES). */
+h2 {
+  margin: 30px 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+p, li { margin: 10px 0; }
+ul { padding-left: 20px; }
+li::marker { color: var(--accent); }
+strong { font-weight: 650; }
+
+a { color: var(--accent); text-underline-offset: 2px; }
+
+.updated { margin: 0 0 18px; color: var(--ink-dim); font-size: 14px; }
+.lede { font-size: 17px; }
+
+/* ----------------------------------------------------------- home page */
+
+.hero {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  margin: 0 0 22px;
+  border-radius: 12px;
+  border: 1px solid var(--hairline);
+}
+
+.links {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.links li { margin: 0; border-bottom: 1px solid var(--hairline); }
+.links li:last-child { border-bottom: none; }
+
+.links a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 52px;
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+/* The settings sheet's chevron. */
+.links a::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  margin-right: 4px;
+  border-right: 1.5px solid var(--ink-dim);
+  border-bottom: 1.5px solid var(--ink-dim);
+  transform: rotate(-45deg);
+}
+
+footer {
+  margin-top: 22px;
+  text-align: center;
+  color: var(--ink-dim);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+footer a { color: inherit; }
+
+@media (max-width: 480px) {
+  nav { gap: 6px; }
+  nav a { padding: 8px 9px; font-size: 10.5px; letter-spacing: 0.08em; }
+  main { padding: 24px 18px 20px; }
+  h1 { font-size: 26px; }
+}
