@@ -1,0 +1,86 @@
+/*
+ * Bricks Volley: policy and support pages.
+ * The game's own night sky, its Poppins lettering and its candy pink, so a player who taps
+ * "Privacy choices" in the settings lands somewhere that is plainly the same game.
+ */
+@font-face { font-family: 'Poppins'; src: url('./fonts/Poppins-ExtraBold.ttf') format('truetype'); font-weight: 800; font-display: swap; }
+@font-face { font-family: 'Poppins'; src: url('./fonts/Poppins-Bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+
+:root {
+  --sky: #120b3c;
+  --sky-low: #2a1158;
+  --panel: #1d1557;
+  --ink: #ffffff;
+  --ink-dim: #cfd6ff;
+  --pink: #ff4d90;
+  --gold: #ffd23e;
+  --line: rgba(207, 214, 255, 0.2);
+  --title: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;
+  --text: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--sky-low); }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: max(28px, env(safe-area-inset-top)) 16px 56px;
+  font: 16px/1.6 var(--text);
+  color: var(--ink-dim);
+  background: linear-gradient(180deg, var(--sky) 0%, var(--sky) 55%, var(--sky-low) 100%);
+}
+
+.page { max-width: 680px; margin: 0 auto; }
+
+/* ---------------------------------------------------------------- header */
+.brand { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; color: var(--ink); text-decoration: none; }
+.brand img { width: 56px; height: 56px; border-radius: 14px; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45); }
+.wordmark { font: 800 26px/1 var(--title); letter-spacing: -0.01em; }
+
+/* ------------------------------------------------------------------- nav */
+/* The game's status-bar plates: dark pills with a pale line round them. */
+nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+nav a {
+  padding: 8px 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: rgba(9, 8, 24, 0.55);
+  color: var(--ink);
+  font: 700 14px/1.3 var(--title);
+  text-decoration: none;
+}
+nav a:hover, nav a:focus-visible { border-color: var(--ink-dim); }
+nav a[aria-current='page'] { color: var(--gold); border-color: var(--gold); }
+a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+/* ------------------------------------------------------------------ card */
+main { padding: 30px 28px 26px; border: 1.5px solid var(--line); border-radius: 22px; background: var(--panel); }
+h1 { margin: 0 0 6px; font: 800 30px/1.15 var(--title); letter-spacing: -0.01em; color: var(--ink); }
+h2 { margin: 30px 0 8px; font: 700 18px/1.3 var(--title); color: var(--ink); }
+p, li { margin: 10px 0; max-width: 62ch; }
+ul { padding-left: 20px; }
+li::marker { color: var(--pink); }
+strong { color: var(--ink); font-weight: 650; }
+a { color: var(--gold); text-underline-offset: 3px; }
+.updated { margin: 0 0 18px; font-size: 14px; }
+.lede { font-size: 17px; color: var(--ink); }
+
+/* ----------------------------------------------------------- home page */
+.hero { display: block; width: 100%; height: auto; margin: 0 0 22px; border-radius: 14px; }
+.links { list-style: none; padding: 0; margin: 8px 0 0; border-top: 1.5px solid var(--line); }
+.links li { margin: 0; max-width: none; border-bottom: 1.5px solid var(--line); }
+.links li:last-child { border-bottom: none; }
+.links a { display: flex; justify-content: space-between; align-items: center; min-height: 52px; color: var(--ink); font-weight: 500; text-decoration: none; }
+.links a::after { content: ''; width: 7px; height: 7px; margin-right: 4px; border-right: 2px solid var(--ink-dim); border-bottom: 2px solid var(--ink-dim); transform: rotate(-45deg); }
+
+footer { margin-top: 22px; text-align: center; font-size: 13px; }
+footer a { color: inherit; }
+
+@media (max-width: 480px) {
+  nav { gap: 6px; }
+  nav a { padding: 7px 12px; font-size: 13px; }
+  main { padding: 24px 18px 20px; }
+  h1 { font-size: 26px; }
+}
